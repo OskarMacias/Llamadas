@@ -5,16 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Llamadas - Paquetería</title>
 
-    <!-- Icono personalizado: Teléfono con Paquete de Entrega -->
+    <!-- Icono personalizado: Teléfono con Paquete -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='120' fill='%232ecc71'/><path fill='%23ffffff' d='M280 320c-14 0-28-4-40-10-6-3-14-2-19 2l-22 22c-36-18-65-48-84-84l22-22c5-5 6-13 3-19-6-12-10-26-10-40 0-12-10-22-22-22H61c-12 0-22 10-22 22 0 124 101 225 225 225 12 0 22-10 22-22v-47c0-12-10-22-22-22z'/><g transform='translate(230, 80)'><rect width='210' height='190' rx='18' fill='%23e67e22'/><polygon points='105,0 210,50 105,100 0,50' fill='%23d35400'/><rect x='90' y='50' width='30' height='140' fill='%23f39c12'/><rect x='0' y='120' width='210' height='25' fill='%23f39c12'/></g></svg>">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='120' fill='%232ecc71'/><path fill='%23ffffff' d='M280 320c-14 0-28-4-40-10-6-3-14-2-19 2l-22 22c-36-18-65-48-84-84l22-22c5-5 6-13 3-19-6-12-10-26-10-40 0-12-10-22-22-22H61c-12 0-22 10-22 22 0 124 101 225 225 225 12 0 22-10 22-22v-47c0-12-10-22-22-22z'/><g transform='translate(230, 80)'><rect width='210' height='190' rx='18' fill='%23e67e22'/><polygon points='105,0 210,50 105,100 0,50' fill='%23d35400'/><rect x='90' y='50' width='30' height='140' fill='%23f39c12'/><rect x='0' y='120' width='210' height='25' fill='%23f39c12'/></g></svg>">
 
     <style>
         :root {
-            --bg-color: #f4f6f9;
+            --bg-color: #eef2f6;
             --card-bg: #ffffff;
-            --text-color: #333333;
-            --border-color: #e0e0e0;
+            --text-color: #1e293b;
+            --border-color: #cbd5e1;
         }
 
         body {
@@ -22,71 +21,88 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
-            padding: 15px;
+            padding: 20px;
             display: flex;
             justify-content: center;
         }
 
+        /* Contenedor ancho optimizado para pantalla de computadora */
         .container {
             width: 100%;
-            max-width: 650px;
+            max-width: 1150px;
             background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            padding: 24px 30px;
             box-sizing: border-box;
         }
 
-        h2 {
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 12px;
-            color: #1a252f;
+        /* Barra Superior: Título + Fecha + Selector de Modo */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
         }
 
-        /* Selector de Fecha Histórica */
+        .top-bar h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #0f172a;
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
         .date-picker-section {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            background: #e9ecef;
-            padding: 8px 12px;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 8px 14px;
             border-radius: 8px;
-            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
         }
 
         .date-picker-section label {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            color: #495057;
+            color: #334155;
         }
 
         .date-input {
             padding: 5px 8px;
             border-radius: 6px;
-            border: 1px solid #ced4da;
-            font-size: 0.9rem;
+            border: 1px solid #94a3b8;
+            font-size: 0.95rem;
             font-weight: bold;
             outline: none;
+            cursor: pointer;
         }
 
-        /* Selector de Modo (1 o 2 llamadas) */
+        /* Toggle de Modo (1 o 2 llamadas) */
         .mode-toggle {
             display: flex;
             background: #e2e8f0;
             border-radius: 8px;
             padding: 4px;
-            margin-bottom: 16px;
             gap: 4px;
         }
 
         .mode-btn {
-            flex: 1;
-            padding: 8px;
+            padding: 8px 16px;
             border: none;
             background: transparent;
             font-weight: bold;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             border-radius: 6px;
             cursor: pointer;
             color: #475569;
@@ -94,17 +110,17 @@
         }
 
         .mode-btn.active {
-            background: #ffffff;
-            color: #0f172a;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
         }
 
-        /* Contenedor de Captura (1 o 2 columnas) */
+        /* Contenedor de Captura (1 o 2 columnas amplias) */
         .capture-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
+            gap: 24px;
+            margin-bottom: 24px;
         }
 
         .capture-grid.dual {
@@ -114,17 +130,22 @@
         .capture-card {
             background: #f8fafc;
             border: 2px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 12px;
+            border-radius: 12px;
+            padding: 18px;
             box-sizing: border-box;
         }
 
+        .capture-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
         .capture-card-title {
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             font-weight: bold;
-            color: #0d6efd;
-            margin-bottom: 8px;
-            text-align: center;
+            color: #0284c7;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -132,143 +153,180 @@
         /* Selector de Chip */
         .chip-selection {
             display: flex;
-            gap: 4px;
-            margin-bottom: 10px;
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
         .chip-btn {
             flex: 1;
-            padding: 6px 2px;
-            border: 1px solid #0d6efd;
+            padding: 8px;
+            border: 2px solid #0284c7;
             background: #ffffff;
-            color: #0d6efd;
-            border-radius: 6px;
+            color: #0284c7;
+            border-radius: 8px;
             font-weight: bold;
-            font-size: 0.75rem;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.15s;
+        }
+
+        .chip-btn:hover {
+            background: #e0f2fe;
         }
 
         .chip-btn.active {
-            background: #0d6efd;
+            background: #0284c7;
             color: #ffffff;
         }
 
         /* Input Teléfono */
         .phone-input {
             width: 100%;
-            padding: 8px;
-            font-size: 1.1rem;
+            padding: 12px;
+            font-size: 1.4rem;
+            font-weight: bold;
             text-align: center;
-            letter-spacing: 3px;
-            border: 2px solid var(--border-color);
-            border-radius: 6px;
+            letter-spacing: 6px;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
             box-sizing: border-box;
             outline: none;
-            margin-bottom: 10px;
-            transition: border-color 0.2s;
+            margin-bottom: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .phone-input:focus {
-            border-color: #3498db;
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
         }
 
-        /* Botones de Estado */
+        /* Botones de Estado (3 columnas en escritorio para mayor comodidad) */
         .status-buttons {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
         }
 
         .btn-status {
-            padding: 8px 4px;
+            padding: 12px 8px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             font-weight: bold;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             cursor: pointer;
-            color: white;
-            transition: transform 0.1s, opacity 0.2s;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.1s, filter 0.15s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+        }
+
+        .btn-status:hover {
+            filter: brightness(1.06);
         }
 
         .btn-status:active {
             transform: scale(0.97);
         }
 
-        /* Colores Específicos */
-        .bg-verde { background-color: #2ecc71; color: white; }
-        .bg-amarillo { background-color: #f1c40f; color: #333; }
-        .bg-rojo { background-color: #e74c3c; color: white; }
+        /* =========================================================
+           PALETA DE 6 COLORES DIFERENCIADOS POR ESTADO
+           ========================================================= */
+        .bg-verde    { background-color: #2ecc71; color: #ffffff; } /* Contestó */
+        .bg-amarillo { background-color: #f1c40f; color: #1e293b; } /* No contestó */
+        .bg-naranja  { background-color: #e67e22; color: #ffffff; } /* Buzón directo */
+        .bg-morado   { background-color: #9b59b6; color: #ffffff; } /* Nº no disponible */
+        .bg-rojo     { background-color: #e74c3c; color: #ffffff; } /* Número incorrecto */
+        .bg-gris     { background-color: #475569; color: #ffffff; } /* Número no existe */
 
         /* Sección del Listado */
         .list-section {
-            border-top: 2px solid var(--border-color);
-            padding-top: 14px;
-        }
-
-        .view-tabs-container {
-            overflow-x: auto;
-            white-space: nowrap;
-            margin-bottom: 12px;
-            padding-bottom: 4px;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .view-tabs-container::-webkit-scrollbar {
-            height: 4px;
-        }
-
-        .view-tabs-container::-webkit-scrollbar-thumb {
-            background: #ccc;
-            border-radius: 4px;
-        }
-
-        .tab-btn {
-            display: inline-block;
-            padding: 6px 10px;
-            margin-right: 4px;
-            border: 1px solid var(--border-color);
-            background: #f8f9fa;
-            color: #495057;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .tab-btn.active {
-            background: #212529;
-            color: #ffffff;
-            border-color: #212529;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 18px;
         }
 
         .list-header {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            gap: 12px;
+            margin-bottom: 14px;
         }
 
         .list-header h3 {
             margin: 0;
-            font-size: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Resumen Ejecutivo de Contadores */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .stat-pill {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-weight: bold;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
         }
 
         .counter {
-            font-size: 0.8rem;
-            background: #e9ecef;
-            padding: 3px 8px;
-            border-radius: 12px;
-            font-weight: 600;
+            font-size: 0.85rem;
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 5px 12px;
+            border-radius: 14px;
+            font-weight: 700;
+        }
+
+        /* Pestañas de Filtro con Indicador de Color */
+        .view-tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .tab-btn.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+
+        .color-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(0,0,0,0.2);
         }
 
         ul {
             list-style: none;
             padding: 0;
             margin: 0;
-            max-height: 320px;
+            max-height: 450px;
             overflow-y: auto;
         }
 
@@ -276,28 +334,29 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 12px;
-            margin-bottom: 6px;
-            border-radius: 6px;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
             font-weight: 600;
-            font-size: 0.85rem;
-            animation: fadeIn 0.3s ease-in-out;
+            font-size: 0.95rem;
+            animation: fadeIn 0.25s ease-in-out;
             cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
 
         .log-item:hover {
-            filter: brightness(0.95);
+            filter: brightness(0.96);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
+            from { opacity: 0; transform: translateY(-4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .item-left {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 10px;
             flex-grow: 1;
             overflow: hidden;
         }
@@ -310,60 +369,65 @@
         }
 
         .chip-tag {
-            background: rgba(0, 0, 0, 0.15);
-            padding: 2px 5px;
-            border-radius: 4px;
-            font-size: 0.7rem;
+            background: rgba(0, 0, 0, 0.2);
+            color: inherit;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
             font-weight: bold;
             white-space: nowrap;
         }
 
         .intentos-tag {
             background: rgba(255, 255, 255, 0.35);
-            border: 1px solid rgba(0, 0, 0, 0.2);
-            padding: 1px 6px;
-            border-radius: 10px;
-            font-size: 0.7rem;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.78rem;
             font-weight: bold;
-            margin-left: 4px;
             white-space: nowrap;
         }
 
         .log-time {
-            font-size: 0.7rem;
-            opacity: 0.85;
+            font-size: 0.8rem;
+            opacity: 0.9;
             font-weight: normal;
             white-space: nowrap;
+            margin-left: 4px;
         }
 
-        .btn-edit {
-            background: rgba(255, 255, 255, 0.3);
-            border: none;
-            border-radius: 4px;
-            padding: 3px 6px;
+        /* Botones rápidos en cada fila */
+        .btn-quick {
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 6px;
+            padding: 4px 8px;
             cursor: pointer;
-            font-size: 0.8rem;
-            transition: background 0.2s;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: background 0.15s, transform 0.1s;
         }
 
-        .btn-edit:hover {
-            background: rgba(255, 255, 255, 0.6);
+        .btn-quick:hover {
+            background: rgba(255, 255, 255, 0.75);
+            transform: scale(1.05);
         }
 
         .empty-msg {
             text-align: center;
-            color: #888;
+            color: #64748b;
             font-style: italic;
-            padding: 20px;
+            padding: 30px;
+            font-size: 1rem;
         }
 
-        /* Ventana Modal */
+        /* Ventanas Modales */
         .modal-overlay {
             display: none;
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(15, 23, 42, 0.6);
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -371,68 +435,78 @@
 
         .modal-content {
             background: white;
-            padding: 20px;
+            padding: 24px;
             border-radius: 12px;
             width: 90%;
-            max-width: 380px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            max-width: 440px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
         }
 
         .modal-content h3 {
             margin-top: 0;
             text-align: center;
-            font-size: 1rem;
+            font-size: 1.15rem;
         }
 
         .modal-buttons {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-            margin-top: 14px;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
         }
 
         .btn-delete {
-            background: #dc3545;
+            background: #dc2626;
             color: white;
             border: none;
             padding: 10px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-weight: bold;
-            margin-top: 10px;
+            margin-top: 14px;
             width: 100%;
             cursor: pointer;
         }
 
         .btn-cancel {
-            background: #6c757d;
+            background: #64748b;
             color: white;
             border: none;
             padding: 10px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-weight: bold;
-            margin-top: 6px;
+            margin-top: 8px;
             width: 100%;
             cursor: pointer;
         }
 
-        /* Estilos del Historial Detallado */
+        /* Historial Detallado */
         .history-list {
-            margin-top: 12px;
+            margin-top: 14px;
             padding: 0;
             list-style: none;
-            max-height: 200px;
+            max-height: 260px;
             overflow-y: auto;
         }
 
         .history-item {
             background: #f1f5f9;
-            padding: 8px 12px;
-            border-radius: 6px;
-            margin-bottom: 6px;
-            font-size: 0.85rem;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-left: 5px solid #0284c7;
+        }
+
+        @media (max-width: 768px) {
+            .capture-grid.dual {
+                grid-template-columns: 1fr;
+            }
+            .status-buttons {
+                grid-template-columns: 1fr 1fr;
+            }
         }
     </style>
 
@@ -442,60 +516,67 @@
 <body>
 
 <div class="container">
-    <h2>Registro de Llamadas</h2>
+    <!-- Barra Superior -->
+    <div class="top-bar">
+        <h2>📦 Registro de Llamadas</h2>
+        
+        <div class="top-controls">
+            <div class="date-picker-section">
+                <label for="dateSelect">📅 Fecha:</label>
+                <input type="date" id="dateSelect" class="date-input" onchange="cambiarFechaConsulta()">
+            </div>
 
-    <!-- Fecha -->
-    <div class="date-picker-section">
-        <label for="dateSelect">📅 Consultar Fecha:</label>
-        <input type="date" id="dateSelect" class="date-input" onchange="cambiarFechaConsulta()">
-    </div>
-
-    <!-- Toggle de Modo (1 o 2 llamadas) -->
-    <div class="mode-toggle">
-        <button type="button" class="mode-btn active" id="btnModeSingle" onclick="setModo(1)">📱 1 Llamada</button>
-        <button type="button" class="mode-btn" id="btnModeDual" onclick="setModo(2)">📱📱 2 Llamadas a la vez</button>
+            <div class="mode-toggle">
+                <button type="button" class="mode-btn active" id="btnModeSingle" onclick="setModo(1)">📱 1 Teléfono</button>
+                <button type="button" class="mode-btn" id="btnModeDual" onclick="setModo(2)">📱📱 2 Teléfonos a la vez</button>
+            </div>
+        </div>
     </div>
 
     <!-- Módulos de Captura -->
     <div class="capture-grid" id="captureGrid">
         
-        <!-- Tarjeta Llamada 1 / A -->
+        <!-- Tarjeta Teléfono A -->
         <div class="capture-card">
-            <div class="capture-card-title" id="titleCardA" style="display:none;">Llamada A</div>
+            <div class="capture-card-header" id="headerCardA" style="display:none;">
+                <span class="capture-card-title">Teléfono A (Izquierda)</span>
+            </div>
             <div class="chip-selection">
                 <button type="button" class="chip-btn active" id="chipA1" onclick="seleccionarChip('A', 'Chip 1')">Chip 1</button>
                 <button type="button" class="chip-btn" id="chipA2" onclick="seleccionarChip('A', 'Chip 2')">Chip 2</button>
                 <button type="button" class="chip-btn" id="chipA3" onclick="seleccionarChip('A', 'Chip 3')">Chip 3</button>
             </div>
-            <input type="text" id="digitsA" class="phone-input" maxlength="4" placeholder="4 dígitos" inputmode="numeric" oninput="filtrarLlamadas()" autofocus>
+            <input type="text" id="digitsA" class="phone-input" maxlength="4" placeholder="Últimos 4 dígitos" inputmode="numeric" oninput="filtrarLlamadas()" autofocus>
             
             <div class="status-buttons">
                 <button class="btn-status bg-verde" onclick="registrar('A', 'Contestó', 'bg-verde')">Contestó</button>
                 <button class="btn-status bg-amarillo" onclick="registrar('A', 'No contestó', 'bg-amarillo')">No contestó</button>
+                <button class="btn-status bg-naranja" onclick="registrar('A', 'Buzón directo', 'bg-naranja')">Buzón directo</button>
+                <button class="btn-status bg-morado" onclick="registrar('A', 'Nº no disponible', 'bg-morado')">Nº no disponible</button>
                 <button class="btn-status bg-rojo" onclick="registrar('A', 'Número incorrecto', 'bg-rojo')">Nº Incorrecto</button>
-                <button class="btn-status bg-rojo" onclick="registrar('A', 'Buzón directo', 'bg-rojo')">Buzón directo</button>
-                <button class="btn-status bg-rojo" onclick="registrar('A', 'Nº no disponible', 'bg-rojo')">Nº no disponible</button>
-                <button class="btn-status bg-rojo" onclick="registrar('A', 'Número no existe', 'bg-rojo')">Nº no existe</button>
+                <button class="btn-status bg-gris" onclick="registrar('A', 'Número no existe', 'bg-gris')">Nº no existe</button>
             </div>
         </div>
 
-        <!-- Tarjeta Llamada 2 / B (Oculta por defecto) -->
+        <!-- Tarjeta Teléfono B -->
         <div class="capture-card" id="cardB" style="display:none;">
-            <div class="capture-card-title">Llamada B</div>
+            <div class="capture-card-header">
+                <span class="capture-card-title">Teléfono B (Derecha)</span>
+            </div>
             <div class="chip-selection">
                 <button type="button" class="chip-btn" id="chipB1" onclick="seleccionarChip('B', 'Chip 1')">Chip 1</button>
                 <button type="button" class="chip-btn active" id="chipB2" onclick="seleccionarChip('B', 'Chip 2')">Chip 2</button>
                 <button type="button" class="chip-btn" id="chipB3" onclick="seleccionarChip('B', 'Chip 3')">Chip 3</button>
             </div>
-            <input type="text" id="digitsB" class="phone-input" maxlength="4" placeholder="4 dígitos" inputmode="numeric" oninput="filtrarLlamadas()">
+            <input type="text" id="digitsB" class="phone-input" maxlength="4" placeholder="Últimos 4 dígitos" inputmode="numeric" oninput="filtrarLlamadas()">
             
             <div class="status-buttons">
                 <button class="btn-status bg-verde" onclick="registrar('B', 'Contestó', 'bg-verde')">Contestó</button>
                 <button class="btn-status bg-amarillo" onclick="registrar('B', 'No contestó', 'bg-amarillo')">No contestó</button>
+                <button class="btn-status bg-naranja" onclick="registrar('B', 'Buzón directo', 'bg-naranja')">Buzón directo</button>
+                <button class="btn-status bg-morado" onclick="registrar('B', 'Nº no disponible', 'bg-morado')">Nº no disponible</button>
                 <button class="btn-status bg-rojo" onclick="registrar('B', 'Número incorrecto', 'bg-rojo')">Nº Incorrecto</button>
-                <button class="btn-status bg-rojo" onclick="registrar('B', 'Buzón directo', 'bg-rojo')">Buzón directo</button>
-                <button class="btn-status bg-rojo" onclick="registrar('B', 'Nº no disponible', 'bg-rojo')">Nº no disponible</button>
-                <button class="btn-status bg-rojo" onclick="registrar('B', 'Número no existe', 'bg-rojo')">Nº no existe</button>
+                <button class="btn-status bg-gris" onclick="registrar('B', 'Número no existe', 'bg-gris')">Nº no existe</button>
             </div>
         </div>
 
@@ -505,18 +586,21 @@
     <div class="list-section">
         <div class="list-header">
             <h3>Listado de Llamadas</h3>
-            <span id="counter" class="counter">Total: 0</span>
+            <div class="stats-bar" id="statsBar">
+                <span class="counter" id="counter">Total: 0</span>
+            </div>
         </div>
 
+        <!-- Pestañas de Filtro con Identificador Visual de Color -->
         <div class="view-tabs-container">
             <button type="button" class="tab-btn active" onclick="cambiarFiltroVista('todos', this)">Todas</button>
             <button type="button" class="tab-btn" onclick="cambiarFiltroVista('reintentar', this)">🔄 Reintentar</button>
-            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Contestó', this)">✅ Contestaron</button>
-            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('No contestó', this)">🟡 No contestó</button>
-            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Buzón directo', this)">🔴 Buzón directo</button>
-            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Nº no disponible', this)">🔴 Nº no disponible</button>
-            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Número incorrecto', this)">❌ Incorrecto</button>
-            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Número no existe', this)">❌ No existe</button>
+            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Contestó', this)"><span class="color-dot bg-verde"></span> Contestaron</button>
+            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('No contestó', this)"><span class="color-dot bg-amarillo"></span> No contestó</button>
+            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Buzón directo', this)"><span class="color-dot bg-naranja"></span> Buzón directo</button>
+            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Nº no disponible', this)"><span class="color-dot bg-morado"></span> Nº no disponible</button>
+            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Número incorrecto', this)"><span class="color-dot bg-rojo"></span> Nº Incorrecto</button>
+            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Número no existe', this)"><span class="color-dot bg-gris"></span> Nº no existe</button>
         </div>
 
         <ul id="logList">
@@ -532,10 +616,10 @@
         <div class="modal-buttons">
             <button class="btn-status bg-verde" onclick="confirmarEdicion('Contestó', 'bg-verde')">Contestó</button>
             <button class="btn-status bg-amarillo" onclick="confirmarEdicion('No contestó', 'bg-amarillo')">No contestó</button>
-            <button class="btn-status bg-rojo" onclick="confirmarEdicion('Número incorrecto', 'bg-rojo')">Número incorrecto</button>
-            <button class="btn-status bg-rojo" onclick="confirmarEdicion('Buzón directo', 'bg-rojo')">Buzón directo</button>
-            <button class="btn-status bg-rojo" onclick="confirmarEdicion('Nº no disponible', 'bg-rojo')">Nº no disponible</button>
-            <button class="btn-status bg-rojo" onclick="confirmarEdicion('Número no existe', 'bg-rojo')">Número no existe</button>
+            <button class="btn-status bg-naranja" onclick="confirmarEdicion('Buzón directo', 'bg-naranja')">Buzón directo</button>
+            <button class="btn-status bg-morado" onclick="confirmarEdicion('Nº no disponible', 'bg-morado')">Nº no disponible</button>
+            <button class="btn-status bg-rojo" onclick="confirmarEdicion('Número incorrecto', 'bg-rojo')">Nº Incorrecto</button>
+            <button class="btn-status bg-gris" onclick="confirmarEdicion('Número no existe', 'bg-gris')">Nº no existe</button>
         </div>
         <button class="btn-delete" onclick="eliminarRegistro()">🗑️ Eliminar Registro</button>
         <button class="btn-cancel" onclick="cerrarModal('editModal')">Cancelar</button>
@@ -546,7 +630,7 @@
 <div class="modal-overlay" id="detailsModal">
     <div class="modal-content">
         <h3 id="detailsTitle">Historial de Llamadas</h3>
-        <p style="text-align: center; margin: 5px 0; font-size: 0.85rem; color: #555;" id="detailsSubtitle"></p>
+        <p style="text-align: center; margin: 5px 0; font-size: 0.9rem; color: #475569;" id="detailsSubtitle"></p>
         <ul class="history-list" id="historyListContent"></ul>
         <button class="btn-cancel" onclick="cerrarModal('detailsModal')">Cerrar</button>
     </div>
@@ -575,6 +659,20 @@
     let currentTabFilter = 'todos';
     let modoLlamadas = 1;
 
+    // Mapa oficial de colores por estado
+    const COLOR_MAP = {
+        'Contestó': 'bg-verde',
+        'No contestó': 'bg-amarillo',
+        'Buzón directo': 'bg-naranja',
+        'Nº no disponible': 'bg-morado',
+        'Número incorrecto': 'bg-rojo',
+        'Número no existe': 'bg-gris'
+    };
+
+    function obtenerClasePorEstado(estado) {
+        return COLOR_MAP[estado] || 'bg-gris';
+    }
+
     function formatDateToKey(dateObj) {
         const year = dateObj.getFullYear();
         const month = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -592,20 +690,20 @@
         modoLlamadas = modo;
         const grid = document.getElementById('captureGrid');
         const cardB = document.getElementById('cardB');
-        const titleA = document.getElementById('titleCardA');
+        const headerA = document.getElementById('headerCardA');
         const btnSingle = document.getElementById('btnModeSingle');
         const btnDual = document.getElementById('btnModeDual');
 
         if (modo === 2) {
             grid.classList.add('dual');
             cardB.style.display = 'block';
-            titleA.style.display = 'block';
+            headerA.style.display = 'flex';
             btnSingle.classList.remove('active');
             btnDual.classList.add('active');
         } else {
             grid.classList.remove('dual');
             cardB.style.display = 'none';
-            titleA.style.display = 'none';
+            headerA.style.display = 'none';
             btnSingle.classList.add('active');
             btnDual.classList.remove('active');
         }
@@ -615,17 +713,13 @@
     function seleccionarChip(lado, chipName) {
         if (lado === 'A') {
             selectedChipA = chipName;
-            document.getElementById('chipA1').classList.remove('active');
-            document.getElementById('chipA2').classList.remove('active');
-            document.getElementById('chipA3').classList.remove('active');
+            ['chipA1', 'chipA2', 'chipA3'].forEach(id => document.getElementById(id).classList.remove('active'));
             if (chipName === 'Chip 1') document.getElementById('chipA1').classList.add('active');
             if (chipName === 'Chip 2') document.getElementById('chipA2').classList.add('active');
             if (chipName === 'Chip 3') document.getElementById('chipA3').classList.add('active');
         } else {
             selectedChipB = chipName;
-            document.getElementById('chipB1').classList.remove('active');
-            document.getElementById('chipB2').classList.remove('active');
-            document.getElementById('chipB3').classList.remove('active');
+            ['chipB1', 'chipB2', 'chipB3'].forEach(id => document.getElementById(id).classList.remove('active'));
             if (chipName === 'Chip 1') document.getElementById('chipB1').classList.add('active');
             if (chipName === 'Chip 2') document.getElementById('chipB2').classList.add('active');
             if (chipName === 'Chip 3') document.getElementById('chipB3').classList.add('active');
@@ -656,30 +750,47 @@
                 Object.keys(data).forEach(key => {
                     const item = { id: key, ...data[key] };
 
-                    let tuvoContesto = false;
-                    if (item.desglose && Array.isArray(item.desglose)) {
-                        tuvoContesto = item.desglose.some(d => d.estado === 'Contestó');
-                    } else if (item.historial) {
-                        const partes = item.historial.split('➔').map(p => p.trim());
-                        tuvoContesto = partes.some(p => p === 'Contestó');
-                    } else {
-                        tuvoContesto = (item.estado === 'Contestó');
-                    }
-
-                    if (!tuvoContesto && item.estado === 'Contestó') {
-                        item.estado = 'No contestó';
-                        item.claseColor = 'bg-amarillo';
-                        db.ref(`llamadas/${dateKey}/${key}`).update({
-                            estado: 'No contestó',
-                            claseColor: 'bg-amarillo'
-                        });
+                    // Validar que el color coincida con la nueva paleta de 6 colores
+                    const colorEsperado = obtenerClasePorEstado(item.estado);
+                    if (item.claseColor !== colorEsperado) {
+                        item.claseColor = colorEsperado;
+                        db.ref(`llamadas/${dateKey}/${key}`).update({ claseColor: colorEsperado });
                     }
 
                     callsLog.unshift(item);
                 });
             }
+            actualizarResumenEstadisticas();
             filtrarLlamadas();
         });
+    }
+
+    function actualizarResumenEstadisticas() {
+        const counts = {
+            'Contestó': 0,
+            'No contestó': 0,
+            'Buzón directo': 0,
+            'Nº no disponible': 0,
+            'Número incorrecto': 0,
+            'Número no existe': 0
+        };
+
+        callsLog.forEach(c => {
+            if (counts[c.estado] !== undefined) {
+                counts[c.estado]++;
+            }
+        });
+
+        const statsBar = document.getElementById('statsBar');
+        statsBar.innerHTML = `
+            <span class="stat-pill bg-verde">Contestó: ${counts['Contestó']}</span>
+            <span class="stat-pill bg-amarillo">No contestó: ${counts['No contestó']}</span>
+            <span class="stat-pill bg-naranja">Buzón: ${counts['Buzón directo']}</span>
+            <span class="stat-pill bg-morado">No disp.: ${counts['Nº no disponible']}</span>
+            <span class="stat-pill bg-rojo">Incorrecto: ${counts['Número incorrecto']}</span>
+            <span class="stat-pill bg-gris">No existe: ${counts['Número no existe']}</span>
+            <span class="counter" id="counter">Total: ${callsLog.length}</span>
+        `;
     }
 
     function registrar(lado, estado, claseColor) {
@@ -694,6 +805,20 @@
             return;
         }
 
+        guardarLlamadaEnBD(digits, estado, claseColor, chipVal);
+
+        digitsInput.value = '';
+        filtrarLlamadas();
+        digitsInput.focus();
+    }
+
+    // Reintento rápido en 1 clic directamente desde la lista
+    function reintentoRapido(event, digits, estado, claseColor) {
+        event.stopPropagation();
+        guardarLlamadaEnBD(digits, estado, claseColor, selectedChipA);
+    }
+
+    function guardarLlamadaEnBD(digits, estado, claseColor, chipVal) {
         const todayKey = formatDateToKey(new Date());
 
         if (selectedDateKey !== todayKey) {
@@ -717,7 +842,7 @@
             const principal = coincidencias[0];
 
             let historialDetallado = [];
-            coincidencias.reverse().forEach(item => {
+            coincidencias.slice().reverse().forEach(item => {
                 if (item.desglose && Array.isArray(item.desglose)) {
                     historialDetallado = historialDetallado.concat(item.desglose);
                 } else {
@@ -733,7 +858,6 @@
 
             const nuevosIntentos = historialDetallado.length;
             const nuevoHistorialTexto = historialDetallado.map(h => h.estado).join(' ➔ ');
-
             const algunIntentoContesto = historialDetallado.some(h => h.estado === 'Contestó');
 
             const estadoFinal = algunIntentoContesto ? 'Contestó' : estado;
@@ -769,19 +893,19 @@
 
             db.ref('llamadas/' + todayKey).push(newCall);
         }
-
-        digitsInput.value = '';
-        filtrarLlamadas();
-        digitsInput.focus();
     }
 
     function renderList(list) {
         const logList = document.getElementById('logList');
         logList.innerHTML = '';
 
+        const counterEl = document.getElementById('counter');
+        if (counterEl) {
+            counterEl.innerText = `Mostrando: ${list.length} de ${callsLog.length}`;
+        }
+
         if (list.length === 0) {
-            logList.innerHTML = '<li class="empty-msg">No hay registros.</li>';
-            document.getElementById('counter').innerText = `Total: 0`;
+            logList.innerHTML = '<li class="empty-msg">No hay registros para este filtro.</li>';
             return;
         }
 
@@ -792,27 +916,28 @@
             const numIntentos = call.intentos && call.intentos > 1 ? `<span class="intentos-tag">⚠️ ${call.intentos}º intento</span>` : '';
             const detalleHistorial = call.historial && call.intentos > 1 ? ` (${call.historial})` : '';
 
-            li.onclick = (e) => {
-                if (!e.target.classList.contains('btn-edit')) {
-                    abrirDetallesModal(call);
-                }
-            };
+            // Mostrar botones de reintento rápido si aún no ha contestado
+            const botonesRapidos = call.estado !== 'Contestó' ? `
+                <button class="btn-quick" onclick="reintentoRapido(event, '${call.digits}', 'Contestó', 'bg-verde')" title="Marcar que ya Contestó">✅</button>
+                <button class="btn-quick" onclick="reintentoRapido(event, '${call.digits}', 'No contestó', 'bg-amarillo')" title="Sumar otro intento sin contestar">🟡</button>
+            ` : '';
+
+            li.onclick = () => abrirDetallesModal(call);
 
             li.innerHTML = `
                 <div class="item-left">
                     <span class="chip-tag">${chipName}</span>
-                    <span>**** - ${call.digits} | ${call.estado}${detalleHistorial}</span>
+                    <span>**** - ${call.digits} | <strong>${call.estado}</strong>${detalleHistorial}</span>
                     ${numIntentos}
                 </div>
                 <div class="item-right">
-                    <button class="btn-edit" onclick="abrirModal('${call.id}', '${call.digits}')" title="Editar u Opciones">✏️</button>
+                    ${botonesRapidos}
+                    <button class="btn-quick" onclick="event.stopPropagation(); abrirModal('${call.id}', '${call.digits}')" title="Editar estado o eliminar">✏️</button>
                     <span class="log-time">${call.hora}</span>
                 </div>
             `;
             logList.appendChild(li);
         });
-
-        document.getElementById('counter').innerText = `Mostrando: ${list.length} de ${callsLog.length}`;
     }
 
     function filtrarLlamadas() {
@@ -822,7 +947,7 @@
         let filtered = callsLog;
 
         if (currentTabFilter === 'reintentar') {
-            const reintentarEstados = ['no contestó', 'buzón directo', 'nº no disponible', 'inaccesible'];
+            const reintentarEstados = ['no contestó', 'buzón directo', 'nº no disponible'];
             filtered = filtered.filter(call => reintentarEstados.includes(call.estado.toLowerCase()));
         } else if (currentTabFilter !== 'todos') {
             filtered = filtered.filter(call => call.estado.toLowerCase() === currentTabFilter.toLowerCase());
@@ -864,9 +989,9 @@
             li.innerHTML = `
                 <div>
                     <strong>${index + 1}º Llamada:</strong> ${item.estado}
-                    <div style="font-size:0.75rem; color:#666;">Línea: ${item.chip}</div>
+                    <div style="font-size:0.8rem; color:#475569;">Línea: ${item.chip}</div>
                 </div>
-                <div style="font-weight:bold; color:#0d6efd;">${item.hora}</div>
+                <div style="font-weight:bold; color:#0284c7;">${item.hora}</div>
             `;
             historyList.appendChild(li);
         });
@@ -884,13 +1009,25 @@
 
         const now = new Date();
         const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const registro = callsLog.find(c => c.id === selectedCallId);
 
-        db.ref(`llamadas/${selectedDateKey}/${selectedCallId}`).update({
+        let updates = {
             estado: nuevoEstado,
             claseColor: nuevaClaseColor,
             hora: `${timeStr} (edit)`
-        });
+        };
 
+        // Actualizar también el último registro del historial interno para mantener coherencia
+        if (registro && Array.isArray(registro.desglose) && registro.desglose.length > 0) {
+            const nuevoDesglose = [...registro.desglose];
+            nuevoDesglose[nuevoDesglose.length - 1].estado = nuevoEstado;
+            updates.desglose = nuevoDesglose;
+            updates.historial = nuevoDesglose.map(h => h.estado).join(' ➔ ');
+        } else {
+            updates.historial = nuevoEstado;
+        }
+
+        db.ref(`llamadas/${selectedDateKey}/${selectedCallId}`).update(updates);
         cerrarModal('editModal');
     }
 
