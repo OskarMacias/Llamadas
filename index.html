@@ -218,6 +218,10 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.12);
         }
 
+        .btn-status.span-full {
+            grid-column: 1 / -1;
+        }
+
         .btn-status:hover {
             filter: brightness(1.06);
         }
@@ -227,7 +231,7 @@
         }
 
         /* =========================================================
-           PALETA DE 6 COLORES DIFERENCIADOS POR ESTADO
+           PALETA DE 7 COLORES DIFERENCIADOS POR ESTADO
            ========================================================= */
         .bg-verde    { background-color: #2ecc71; color: #ffffff; } /* Contestó */
         .bg-amarillo { background-color: #f1c40f; color: #1e293b; } /* No contestó */
@@ -235,6 +239,7 @@
         .bg-morado   { background-color: #9b59b6; color: #ffffff; } /* Nº no disponible */
         .bg-rojo     { background-color: #e74c3c; color: #ffffff; } /* Número incorrecto */
         .bg-gris     { background-color: #475569; color: #ffffff; } /* Número no existe */
+        .bg-cian     { background-color: #0891b2; color: #ffffff; } /* Nº cambiado / suspendido */
 
         /* Sección del Listado */
         .list-section {
@@ -555,6 +560,7 @@
                 <button class="btn-status bg-morado" onclick="registrar('A', 'Nº no disponible', 'bg-morado')">Nº no disponible</button>
                 <button class="btn-status bg-rojo" onclick="registrar('A', 'Número incorrecto', 'bg-rojo')">Nº Incorrecto</button>
                 <button class="btn-status bg-gris" onclick="registrar('A', 'Número no existe', 'bg-gris')">Nº no existe</button>
+                <button class="btn-status bg-cian span-full" onclick="registrar('A', 'Número cambiado / suspendido', 'bg-cian')">Número cambiado / suspendido</button>
             </div>
         </div>
 
@@ -577,6 +583,7 @@
                 <button class="btn-status bg-morado" onclick="registrar('B', 'Nº no disponible', 'bg-morado')">Nº no disponible</button>
                 <button class="btn-status bg-rojo" onclick="registrar('B', 'Número incorrecto', 'bg-rojo')">Nº Incorrecto</button>
                 <button class="btn-status bg-gris" onclick="registrar('B', 'Número no existe', 'bg-gris')">Nº no existe</button>
+                <button class="btn-status bg-cian span-full" onclick="registrar('B', 'Número cambiado / suspendido', 'bg-cian')">Número cambiado / suspendido</button>
             </div>
         </div>
 
@@ -601,6 +608,7 @@
             <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Nº no disponible', this)"><span class="color-dot bg-morado"></span> Nº no disponible</button>
             <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Número incorrecto', this)"><span class="color-dot bg-rojo"></span> Nº Incorrecto</button>
             <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Número no existe', this)"><span class="color-dot bg-gris"></span> Nº no existe</button>
+            <button type="button" class="tab-btn" onclick="cambiarFiltroVista('Número cambiado / suspendido', this)"><span class="color-dot bg-cian"></span> Cambiado / suspendido</button>
         </div>
 
         <ul id="logList">
@@ -620,6 +628,7 @@
             <button class="btn-status bg-morado" onclick="confirmarEdicion('Nº no disponible', 'bg-morado')">Nº no disponible</button>
             <button class="btn-status bg-rojo" onclick="confirmarEdicion('Número incorrecto', 'bg-rojo')">Nº Incorrecto</button>
             <button class="btn-status bg-gris" onclick="confirmarEdicion('Número no existe', 'bg-gris')">Nº no existe</button>
+            <button class="btn-status bg-cian span-full" onclick="confirmarEdicion('Número cambiado / suspendido', 'bg-cian')">Número cambiado / suspendido</button>
         </div>
         <button class="btn-delete" onclick="eliminarRegistro()">🗑️ Eliminar Registro</button>
         <button class="btn-cancel" onclick="cerrarModal('editModal')">Cancelar</button>
@@ -666,7 +675,8 @@
         'Buzón directo': 'bg-naranja',
         'Nº no disponible': 'bg-morado',
         'Número incorrecto': 'bg-rojo',
-        'Número no existe': 'bg-gris'
+        'Número no existe': 'bg-gris',
+        'Número cambiado / suspendido': 'bg-cian'
     };
 
     function obtenerClasePorEstado(estado) {
@@ -750,7 +760,6 @@
                 Object.keys(data).forEach(key => {
                     const item = { id: key, ...data[key] };
 
-                    // Validar que el color coincida con la nueva paleta de 6 colores
                     const colorEsperado = obtenerClasePorEstado(item.estado);
                     if (item.claseColor !== colorEsperado) {
                         item.claseColor = colorEsperado;
@@ -772,7 +781,8 @@
             'Buzón directo': 0,
             'Nº no disponible': 0,
             'Número incorrecto': 0,
-            'Número no existe': 0
+            'Número no existe': 0,
+            'Número cambiado / suspendido': 0
         };
 
         callsLog.forEach(c => {
@@ -789,6 +799,7 @@
             <span class="stat-pill bg-morado">No disp.: ${counts['Nº no disponible']}</span>
             <span class="stat-pill bg-rojo">Incorrecto: ${counts['Número incorrecto']}</span>
             <span class="stat-pill bg-gris">No existe: ${counts['Número no existe']}</span>
+            <span class="stat-pill bg-cian">Cambiado/Susp.: ${counts['Número cambiado / suspendido']}</span>
             <span class="counter" id="counter">Total: ${callsLog.length}</span>
         `;
     }
@@ -1017,7 +1028,6 @@
             hora: `${timeStr} (edit)`
         };
 
-        // Actualizar también el último registro del historial interno para mantener coherencia
         if (registro && Array.isArray(registro.desglose) && registro.desglose.length > 0) {
             const nuevoDesglose = [...registro.desglose];
             nuevoDesglose[nuevoDesglose.length - 1].estado = nuevoEstado;
