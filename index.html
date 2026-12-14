@@ -667,6 +667,7 @@
     let selectedChipB = 'Chip 2';
     let currentTabFilter = 'todos';
     let modoLlamadas = 1;
+    let procesandoAuto = false;
 
     // Mapa oficial de colores por estado
     const COLOR_MAP = {
@@ -688,6 +689,27 @@
         const month = String(dateObj.getMonth() + 1).padStart(2, '0');
         const day = String(dateObj.getDate()).padStart(2, '0');
         return `${year}-${month}-${day}`;
+    }
+
+    // Limpia y asegura los últimos 4 dígitos numéricos
+    function limpiarUltimos4(rawDigits) {
+        if (!rawDigits) return '';
+        const soloNumeros = String(rawDigits).replace(/\D/g, '');
+        return soloNumeros.slice(-4);
+    }
+
+    // Asegura formato HH:MM con cero a la izquierda
+    function formatearHoraAuto(rawHora) {
+        if (!rawHora) {
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        const partes = String(rawHora).split(':');
+        if (partes.length >= 2) {
+            const h = partes[0].padStart(2, '0');
+            const m = partes[1].padStart(2, '0');
+            return `${h}:${m}`;
+        }
+        return rawHora;
     }
 
     window.onload = function() {
@@ -756,22 +778,125 @@
         currentListener.on('value', (snapshot) => {
             const data = snapshot.val();
             callsLog = [];
+            const nodosCrudosMacroDroid = [];
+
             if (data) {
                 Object.keys(data).forEach(key => {
                     const item = { id: key, ...data[key] };
 
-                    const colorEsperado = obtenerClasePorEstado(item.estado);
-                    if (item.claseColor !== colorEsperado) {
-                        item.claseColor = colorEsperado;
-                        db.ref(`llamadas/${dateKey}/${key}`).update({ claseColor: colorEsperado });
+                    // Detectar si es un envío crudo desde MacroDroid (aún sin normalizar ni fusionar)
+                    if (item.origen === 'auto' && !item.procesadoAuto) {
+                        nodosCrudosMacroDroid.push(item);
+                    } else {
+                        const colorEsperado = obtenerClasePorEstado(item.estado);
+                        if (item.claseColor !== colorEsperado) {
+                            item.claseColor = colorEsperado;
+                            db.ref(`llamadas/${dateKey}/${key}`).update({ claseColor: colorEsperado });
+                        }
+                        callsLog.unshift(item);
                     }
-
-                    callsLog.unshift(item);
                 });
             }
+
+            // Si llegaron envíos nuevos de MacroDroid, fusionarlos automáticamente
+            if (nodosCrudosMacroDroid.length > 0 && !procesandoAuto) {
+                procesarEnviosMacroDroid(dateKey, nodosCrudosMacroDroid);
+                return;
+            }
+
             actualizarResumenEstadisticas();
             filtrarLlamadas();
         });
+    }
+
+    // Procesa y fusiona en tiempo real los paquetes enviados por MacroDroid
+    async function procesarEnviosMacroDroid(dateKey, nodosCrudos) {
+        procesandoAuto = true;
+        try {
+            for (const crudo of nodosCrudos) {
+                const digits = limpiarUltimos4(crudo.digits);
+                const estado = crudo.estado || 'No contestó';
+                const claseColor = obtenerClasePorEstado(estado);
+                const chipVal = crudo.chip || 'Chip 1';
+                const horaFormateada = formatearHoraAuto(crudo.hora);
+
+                // Si por alguna razón llegó vacío o inválido, limpiar nodo basura
+                if (digits.length !== 4) {
+                    await db.ref(`llamadas/${dateKey}/${crudo.id}`).remove();
+                    continue;
+                }
+
+                const nuevoIntentoItem = {
+                    hora: horaFormateada,
+                    chip: chipVal,
+                    estado: estado,
+                    auto: true
+                };
+
+                // Buscar si ya existe un registro consolidado con esos mismos 4 dígitos
+                const existente = callsLog.find(item => item.digits === digits);
+
+                if (existente) {
+                    let historialDetallado = Array.isArray(existente.desglose)
+                        ? [...existente.desglose]
+                        : [{
+                            hora: existente.hora,
+                            chip: existente.chip || 'Chip 1',
+                            estado: existente.estado
+                        }];
+
+                    historialDetallado.push(nuevoIntentoItem);
+
+                    const nuevosIntentos = historialDetallado.length;
+                    const nuevoHistorialTexto = historialDetallado.map(h => h.estado).join(' ➔ ');
+                    const algunIntentoContesto = historialDetallado.some(h => h.estado === 'Contestó');
+
+                    const estadoFinal = algunIntentoContesto ? 'Contestó' : estado;
+                    const claseFinal = algunIntentoContesto ? 'bg-verde' : claseColor;
+
+                    await db.ref(`llamadas/${dateKey}/${existente.id}`).update({
+                        estado: estadoFinal,
+                        claseColor: claseFinal,
+                        chip: chipVal,
+                        intentos: nuevosIntentos,
+                        historial: nuevoHistorialTexto,
+                        desglose: historialDetallado,
+                        hora: horaFormateada,
+                        timestamp: firebase.database.ServerValue.TIMESTAMP
+                    });
+
+                    // Eliminar el nodo temporal que creó MacroDroid
+                    await db.ref(`llamadas/${dateKey}/${crudo.id}`).remove();
+
+                    // Actualizar en memoria local por si vienen varios seguidos en el mismo lote
+                    existente.estado = estadoFinal;
+                    existente.claseColor = claseFinal;
+                    existente.intentos = nuevosIntentos;
+                    existente.historial = nuevoHistorialTexto;
+                    existente.desglose = historialDetallado;
+                    existente.hora = horaFormateada;
+                } else {
+                    // Convertir el mismo nodo de MacroDroid en el registro maestro consolidado
+                    const registroNormalizado = {
+                        digits: digits,
+                        estado: estado,
+                        chip: chipVal,
+                        claseColor: claseColor,
+                        intentos: 1,
+                        historial: estado,
+                        desglose: [nuevoIntentoItem],
+                        hora: horaFormateada,
+                        procesadoAuto: true,
+                        timestamp: firebase.database.ServerValue.TIMESTAMP
+                    };
+
+                    await db.ref(`llamadas/${dateKey}/${crudo.id}`).set(registroNormalizado);
+                    callsLog.unshift({ id: crudo.id, ...registroNormalizado });
+                }
+            }
+        } finally {
+            procesandoAuto = false;
+        }
     }
 
     function actualizarResumenEstadisticas() {
@@ -995,11 +1120,12 @@
         }];
 
         desglose.forEach((item, index) => {
+            const badgeAuto = item.auto ? ' <span style="font-size:0.75rem; background:#e0f2fe; color:#0369a1; padding:1px 6px; border-radius:4px;">🤖 Auto</span>' : '';
             const li = document.createElement('li');
             li.className = 'history-item';
             li.innerHTML = `
                 <div>
-                    <strong>${index + 1}º Llamada:</strong> ${item.estado}
+                    <strong>${index + 1}º Llamada:</strong> ${item.estado}${badgeAuto}
                     <div style="font-size:0.8rem; color:#475569;">Línea: ${item.chip}</div>
                 </div>
                 <div style="font-weight:bold; color:#0284c7;">${item.hora}</div>
